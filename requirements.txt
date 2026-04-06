@@ -1,0 +1,5 @@
+yfinance>=0.2.36
+pandas>=2.0.0
+requests>=2.31.0
+schedule>=1.2.0
+pytz>=2024.1

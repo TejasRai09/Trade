@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPWFO Alert System — Setup Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+
+  :root {
+    --bg:       #0a0a0f;
+    --surface:  #111118;
+    --border:   #1e1e2e;
+    --accent:   #00e5a0;
+    --accent2:  #ff6b35;
+    --accent3:  #5c8fff;
+    --text:     #c8ccd8;
+    --dim:      #5a5e72;
+    --white:    #eef0f8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    padding: 48px 24px;
+  }
+
+  .wrap { max-width: 780px; margin: 0 auto; }
+
+  /* ── HEADER ── */
+  header {
+    border-left: 3px solid var(--accent);
+    padding-left: 24px;
+    margin-bottom: 56px;
+  }
+  header .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  header p {
+    color: var(--dim);
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  /* ── STEPS ── */
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 24px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 52px;
+    bottom: -20px;
+    width: 1px;
+    background: var(--border);
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+  .step-body p { margin-bottom: 12px; font-size: 15px; }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent3);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--white);
+    margin: 12px 0;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.8;
+  }
+  .code-block .cm { color: var(--dim); }
+  .code-block .kw { color: var(--accent3); }
+  .code-block .st { color: var(--accent); }
+  .code-block .hl { color: var(--accent2); font-weight: 700; }
+
+  /* ── INLINE CODE ── */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    color: var(--accent);
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--accent2); }
+
+  .callout.green { border-left-color: var(--accent); }
+  .callout.green strong { color: var(--accent); }
+
+  /* ── COMMAND TABLE ── */
+  .cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .cmd-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .cmd-table td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .cmd-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent3);
+    white-space: nowrap;
+  }
+
+  /* ── ALERT PREVIEW ── */
+  .tg-preview {
+    background: #17212b;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    max-width: 360px;
+  }
+  .tg-preview .tg-bubble {
+    background: #2b5278;
+    border-radius: 12px 12px 12px 4px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e8f0fe;
+  }
+  .tg-preview .tg-bubble b { color: #fff; }
+  .tg-preview .tg-bubble .tg-green { color: #4dd694; }
+  .tg-preview .tg-bubble .tg-red   { color: #ff6b6b; }
+  .tg-preview .tg-bubble .tg-dim   { color: #8bb3d4; font-style: italic; font-size: 12px; }
+  .tg-preview .tg-time {
+    font-size: 11px;
+    color: #546e8a;
+    margin-top: 4px;
+    text-align: right;
+  }
+  .tg-preview .tg-label {
+    font-size: 11px;
+    color: #546e8a;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    color: var(--dim);
+    font-size: 13px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="label">Setup Guide · v1.0</div>
+    <h1>MPWFO Alert System</h1>
+    <p>Breakout scanner → Telegram → paper trade tracker. 4 steps, ~10 minutes.</p>
+  </header>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-num">01</div>
+    <div class="step-body">
+      <h2>Install Python dependencies</h2>
+      <p>Open a terminal in your <code>MPWFO</code> folder and run:</p>
+      <div class="code-block">pip install yfinance pandas requests schedule pytz</div>
+      <p>Or using the requirements file:</p>
+      <div class="code-block">pip install -r requirements.txt</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-num">02</div>
+    <div class="step-body">
+      <h2>Create your Telegram bot (5 minutes)</h2>
+
+      <p><strong style="color:var(--white)">2a. Create the bot</strong></p>
+      <p>Open Telegram and search for <code>@BotFather</code>. Send it:</p>
+      <div class="code-block">/newbot</div>
+      <p>Follow the prompts — give it a name like <em>MPWFO Alerts</em>. BotFather will give you a token that looks like:</p>
+      <div class="code-block"><span class="hl">7312849201:AAFxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>  ← copy this</div>
+
+      <p style="margin-top:16px"><strong style="color:var(--white)">2b. Get your Chat ID</strong></p>
+      <p>Search for <code>@userinfobot</code> on Telegram. Send it <code>/start</code>. It will reply with your numeric ID:</p>
+      <div class="code-block"><span class="hl">Your id: 987654321</span>  ← copy this</div>
+
+      <p style="margin-top:16px"><strong style="color:var(--white)">2c. Start a chat with your bot</strong></p>
+      <p>Search for your bot by the name you gave it and press <strong>Start</strong>. This is required — bots can't message you first unless you've started them.</p>
+
+      <div class="callout">
+        <strong>⚠ Important:</strong> You must press Start on your bot in Telegram before the first alert, otherwise messages will fail silently.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-num">03</div>
+    <div class="step-body">
+      <h2>Add your credentials to scanner.py</h2>
+      <p>Open <code>scanner.py</code> and edit the USER CONFIG section at the top:</p>
+      <div class="code-block"><span class="cm"># ── USER CONFIG ──────────────────────────</span>
+TELEGRAM_BOT_TOKEN = <span class="st">"7312849201:AAFxxxxxxxxxxxxxxxxxxx"</span>
+TELEGRAM_CHAT_ID   = <span class="st">"987654321"</span></div>
+
+      <p>You can also adjust your strategy parameters here:</p>
+      <div class="code-block"><span class="cm"># Best params from your sweep</span>
+TARGET    =  <span class="hl">0.04</span>   <span class="cm"># 4% profit target</span>
+STOPLOSS  = <span class="hl">-0.01</span>   <span class="cm"># 1% stop loss</span>
+HOLD_DAYS =  <span class="hl">3</span>      <span class="cm"># exit after 3 days</span></div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-num">04</div>
+    <div class="step-body">
+      <h2>Test it, then run</h2>
+
+      <p>First, verify Telegram is connected:</p>
+      <div class="code-block">python scanner.py test</div>
+      <p>You should receive a message on Telegram immediately. If you do, everything is working.</p>
+
+      <p style="margin-top:16px">Then start the scheduler:</p>
+      <div class="code-block">python scanner.py</div>
+
+      <p>Keep this terminal open (or run it on a server / Task Scheduler). It will automatically fire at the right times.</p>
+
+      <div class="callout green">
+        <strong>✅ The bot runs on a schedule:</strong><br>
+        <code>09:20 IST</code> — Morning scan, sends BUY alerts<br>
+        <code>15:25 IST</code> — EOD check, sends EXIT alerts<br>
+        <code>Sunday 20:00</code> — Weekly P&L summary
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- MANUAL COMMANDS -->
+  <div style="margin-bottom:48px">
+    <h2 style="color:var(--white); margin-bottom:16px; font-size:20px">Manual commands</h2>
+    <p style="margin-bottom:16px">Run these any time — useful for testing or catching up after a missed scan:</p>
+    <table class="cmd-table">
+      <tr>
+        <th>Command</th>
+        <th>What it does</th>
+      </tr>
+      <tr>
+        <td>python scanner.py test</td>
+        <td>Sends a test message to Telegram. Use this first to verify setup.</td>
+      </tr>
+      <tr>
+        <td>python scanner.py scan</td>
+        <td>Runs the morning scan right now. Sends BUY alerts if signals found.</td>
+      </tr>
+      <tr>
+        <td>python scanner.py exit</td>
+        <td>Runs the EOD exit check right now on all open trades.</td>
+      </tr>
+      <tr>
+        <td>python scanner.py trades</td>
+        <td>Prints all paper trades (open + closed) in the terminal.</td>
+      </tr>
+      <tr>
+        <td>python scanner.py summary</td>
+        <td>Sends the weekly summary to Telegram immediately.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ALERT PREVIEW -->
+  <div style="margin-bottom:48px">
+    <h2 style="color:var(--white); margin-bottom:16px; font-size:20px">What the alerts look like</h2>
+    <div style="display:flex; gap:24px; flex-wrap:wrap;">
+
+      <div>
+        <div class="tg-preview">
+          <div class="tg-label">Buy alert</div>
+          <div class="tg-bubble">
+            🚨 <b>BUY SIGNAL — SBIN</b><br>
+            ━━━━━━━━━━━━━━━━━━━━<br>
+            📅 <b>Date:</b> 07 Apr 2026 09:20 IST<br><br>
+            📌 <b>Entry:</b>  ₹812.40<br>
+            🎯 <b class="tg-green">Target:</b> ₹844.90 (+4%)<br>
+            🛑 <b class="tg-red">Stop:</b>   ₹804.28 (-1%)<br><br>
+            📊 <b>Breakout:</b> +0.8% above prev high<br>
+            📦 <b>Volume:</b>  2.3× avg<br>
+            ⚖️ <b>R:R Ratio:</b> 1:4.0<br><br>
+            ⏱ <b>Max Hold:</b> 3 trading days<br>
+            <span class="tg-dim">Paper trade only — do NOT use real money yet</span>
+          </div>
+          <div class="tg-time">09:20</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tg-preview">
+          <div class="tg-label">Exit alert</div>
+          <div class="tg-bubble">
+            ✅ <b>EXIT — SBIN</b><br>
+            ━━━━━━━━━━━━━━━━━━━━<br>
+            📅 <b>Date:</b> 09 Apr 2026 15:25 IST<br><br>
+            📌 <b>Entry:</b>  ₹812.40<br>
+            🚪 <b>Exit:</b>   ₹844.90 <span class="tg-green">(+3.900%)</span><br>
+            📋 <b>Reason:</b> TARGET HIT<br><br>
+            💰 <b>P&L:</b> <span class="tg-green">+3.900%</span><br>
+            <span class="tg-dim">Paper trade — log this in your tracker</span>
+          </div>
+          <div class="tg-time">15:25</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- KEEP IT RUNNING -->
+  <div style="margin-bottom:48px">
+    <h2 style="color:var(--white); margin-bottom:16px; font-size:20px">Keeping it running all day</h2>
+    <p style="margin-bottom:12px">The script needs to stay open in a terminal from 9 AM to 3:30 PM on weekdays. A few options:</p>
+
+    <p><strong style="color:var(--white)">Option A — simplest:</strong> Just leave the terminal open on your laptop during market hours.</p>
+
+    <p style="margin-top:12px"><strong style="color:var(--white)">Option B — Windows Task Scheduler:</strong></p>
+    <div class="code-block"><span class="cm"># Create a .bat file with:</span>
+python C:\path\to\MPWFO\scanner.py</div>
+    <p>Schedule it to run at 9:00 AM Mon–Fri. Windows will keep it running.</p>
+
+    <p style="margin-top:12px"><strong style="color:var(--white)">Option C — free cloud (best):</strong> Deploy on <a href="https://railway.app" style="color:var(--accent3)">Railway.app</a> or a free Oracle Cloud VM. Runs 24/7 without your laptop needing to be on.</p>
+
+    <div class="callout">
+      <strong>Note:</strong> yfinance data for NSE stocks is typically available by ~09:15 IST. The scan is scheduled for 09:20 to ensure data is fresh.
+    </div>
+  </div>
+
+  <footer>
+    MPWFO · Paper Trading Alert System · v1.0<br>
+    For educational purposes only. Not financial advice.
+  </footer>
+
+</div>
+</body>
+</html>
